@@ -1,0 +1,31 @@
+#include "Cat.hpp"
+#include "Animal.hpp"
+#include <iostream>
+
+Cat::Cat(): Animal()
+{
+	this->_type = "Cat";
+	std::cout << "Cat constructor call\n";
+}
+
+Cat::Cat(const Cat &c): Animal(c)
+{
+	std::cout << "Cat copy constructor call\n";
+}
+
+Cat	&Cat::operator=(const Cat &c)
+{
+	Animal::operator=(c);
+	std::cout << "Cat operator= call\n";
+	return (*this);
+}
+
+Cat::~Cat()
+{
+	std::cout << "Cat destructor call\n";
+}
+
+void	Cat::makeSound() const
+{
+	std::cout << "meow\n";
+}
