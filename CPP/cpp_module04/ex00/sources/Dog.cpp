@@ -14,6 +14,8 @@ Dog::Dog(const Dog &d): Animal(d)
 
 Dog	&Dog::operator=(const Dog &d)
 {
+	if (this == &d)
+		return (*this);
 	Animal::operator=(d);
 	std::cout << "Dog operator= call\n";
 	return (*this);

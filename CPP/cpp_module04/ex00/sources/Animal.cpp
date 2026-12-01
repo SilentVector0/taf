@@ -13,6 +13,8 @@ Animal::Animal(const Animal &a): _type(a._type)
 
 Animal	&Animal::operator=(const Animal &a)
 {
+	if (this == &a)
+		return(*this);
 	this->_type = a._type;
 	std::cout << "Animal operator= call\n";
 	return (*this);

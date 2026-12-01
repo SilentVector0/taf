@@ -15,6 +15,8 @@ Cat::Cat(const Cat &c): Animal(c)
 
 Cat	&Cat::operator=(const Cat &c)
 {
+	if (this == &c)
+		return (*this);
 	Animal::operator=(c);
 	std::cout << "Cat operator= call\n";
 	return (*this);
