@@ -1,4 +1,4 @@
-#include "Animal.hpp"
+#include "../includes/Animal.hpp"
 #include <iostream>
 
 Animal::Animal(): _type("empty")

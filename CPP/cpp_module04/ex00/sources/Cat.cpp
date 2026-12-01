@@ -1,5 +1,5 @@
-#include "Cat.hpp"
-#include "Animal.hpp"
+#include "../includes/Cat.hpp"
+#include "../includes/Animal.hpp"
 #include <iostream>
 
 Cat::Cat(): Animal()
