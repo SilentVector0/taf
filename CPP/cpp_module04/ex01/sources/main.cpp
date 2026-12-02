@@ -3,31 +3,60 @@
 #include "../includes/Cat.hpp"
 #include "../includes/WrongAnimal.hpp"
 #include "../includes/WrongCat.hpp"
+#include "../includes/Brain.hpp"
 #include <iostream>
 
 int main()
 {
-	const Animal* meta = new Animal();
-	const Animal* j = new Dog();
-	const Animal* i = new Cat();
-	const WrongAnimal *k = new WrongCat();
-	Dog d1;
-	Dog d2(d1);
-	Dog d3;
-	WrongCat w;
+	int k = 0;
+	{
+		const Animal* j = new Dog();
+		const Animal* i = new Cat();
+		delete j;
+		delete i;
+		std::cout << "\n" << std::endl;
+	}
+	{
+		Animal *tab[10];
+		while (k < 5)
+		{
+			Animal *a = new Dog();
+			tab[k] = a;
+			k++;
+		}
+		while (k < 10)
+		{
+			Animal *b = new Cat();
+			tab[k] = b;
+			k++;
+		}
+		k = 0;
+		while (k < 10)
+		{
+			delete tab[k];
+			k++;
+		}
+		std::cout << std::endl;
+	}
+	{
+		Dog *real = new Dog();
+		real->setBrain(0, "element 0");
+		real->setBrain(1, "element 1");
+		real->setBrain(2, "element 2");
+		Dog *construCopy = new Dog(*real);
+		construCopy->setBrain(0, "it's a deep copy");
+		construCopy->setBrain(1, "it's a deep copy");
+		construCopy->setBrain(2, "it's a deep copy");
+		std::cout << real->getBrain(0) << std::endl;
+		std::cout << construCopy->getBrain(0) << std::endl;
+		real->operator=(*construCopy);
+		real->setBrain(0, "operator also make deep copy");
+		std::cout << real->getBrain(0) << std::endl;
+		std::cout << construCopy->getBrain(0) << std::endl;
+		std::cout << "\n" << std::endl;
+		delete real;
+		delete construCopy;
+	}
 
-	d3 = d1;
-	std::cout << j->getType() << " " << std::endl;
-	std::cout << i->getType() << " " << std::endl;
-	std::cout << k->getType() << " " << std::endl;
-	i->makeSound();
-	j->makeSound();
-	meta->makeSound();
-	k->makeSound();
-	w.makeSound();
-	delete meta;
-	delete j;
-	delete i;
-	delete k;
-	return(0);
+	return 0;
 }

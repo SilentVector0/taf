@@ -13,6 +13,9 @@ class Cat: public Animal
 		Cat &operator=(const Cat &c);
 		virtual ~Cat();
 		virtual void makeSound() const;
+		std::string	getBrain(size_t i) const;
+		void		setBrain(size_t i, std::string data);
+
 	private:
 		Brain *_catBrain;
 };
